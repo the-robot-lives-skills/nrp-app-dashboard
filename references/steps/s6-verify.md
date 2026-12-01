@@ -8,7 +8,7 @@ criteria quote from it, so paste the actual result lines, not summaries.
 
 | Stack | Command |
 |---|---|
-| hologram | `mix compile --warnings-as-errors` (worktree: compile from the main checkout with symlinked `deps`/`_build` per house convention) |
+| hologram | `mix compile --warnings-as-errors` (worktree: compile from the main checkout with symlinked `deps`/`_build` if the repo uses that convention) |
 | react-next | `npx next build` (`--webpack` in worktrees — Turbopack rejects symlinked node_modules) |
 | lit-island | the app's island build (`npm run build` or the host app's bundler) |
 

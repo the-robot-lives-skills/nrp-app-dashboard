@@ -30,23 +30,23 @@ Branch by stack below. Whichever branch runs:
    The m4 gate and s7 both consume this file; keep it exact (absolute or repo-relative
    paths, one per line).
 
-## Hologram (primary — house default stack)
+## Hologram (primary — this plan's default stack)
 
 - Route: add the dashboard route in the Phoenix router (Hologram pages mount like
   LiveView routes); page module + `.holo` template (or `~HOLO` sigil) per the app's
   existing page shape — copy the app's newest page as the structural template.
-- **Doctype gotcha (fleet-wide, memory-verified):** the layout template MUST begin with
+- **Doctype gotcha (verified):** the layout template MUST begin with
   `<!DOCTYPE html>` inside the template — a `~HOLO` block opening directly with
   `<html>` renders quirks mode, and quirks-mode tables refuse inherited color tokens
   (black-on-black on dark themes). If the app layout predates the fix, fix the layout,
   not just your page, and note it in impl-notes.
-- **Styleguide token gotchas (react-adjacent but fleet-wide):** if the app consumes
+- **Styleguide token gotchas (react-adjacent):** if the app consumes
   `design-system.generated.css` unlayered, its `* { margin:0; padding:0 }` reset
-  defeats layered utilities, and `@noizu/styleguide` ≤0.1.20 emits %-based
+  defeats layered utilities, and a generated design-system token file ≤0.1.20 emits %-based
   `--radius-*` tokens that blow up card corners. If symptoms appear (dead `mb-*`,
   blob cards), apply the known fix: layer statement + `layer(design-system)` import +
-  unlayered Tailwind-default radius re-assertion — see memory
-  `styleguide-radius-token-hijack` / `styleguide-unlayered-reset-defeats-tailwind`.
+  unlayered Tailwind-default radius re-assertion — see the repo's engineering memory for
+  `styleguide-radius-token-hijack` and `styleguide-unlayered-reset-defeats-tailwind`.
 - Data: one server-side command (or context function) per inventory row's query,
   living in the app's existing context modules — the page composes them. Aggregate in
   SQL (Ecto queries with `select` aggregations), never in-memory over full tables.

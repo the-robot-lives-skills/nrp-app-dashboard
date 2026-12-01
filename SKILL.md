@@ -1,7 +1,7 @@
 ---
 name: nrp-app-dashboard
 description: >
-  Executable run plan (noizu.run-plan/v1) that designs AND implements an application
+  Executable run plan (nrp.run-plan/v1) that designs AND implements an application
   dashboard for an existing app repo: metrics inventory with confirmed data sources,
   spec + wireframes, a user-approved design sign-off gate, stack-aware implementation
   (Hologram primary; React/Next or Lit island alternate), loading/empty/error states,
@@ -18,7 +18,7 @@ This plan makes the artifact set repeatable and evidence-backed — starting fro
 cheapest possible kill switch: a metric with no confirmed data source blocks the plan
 before a single wireframe is drawn.
 
-The normative contract is `plan.yaml` (schema `noizu.run-plan/v1`). The runner validates
+The normative contract is `plan.yaml` (schema `nrp.run-plan/v1`). The runner validates
 it, collects inputs, executes steps in order, enforces milestone gates, and supports
 crash-safe resume.
 
@@ -68,11 +68,11 @@ crash-safe resume.
   recorded render marker — `curl | grep` against URLs recorded in
   `{runs_dir}/impl-notes.md`, so the check is mechanical, not vibes.
 
-## House-stack notes
+## Stack notes
 
-Hologram is the default app stack per house convention; the implementation guide
+Hologram is this plan's default app stack; the implementation guide
 implements it first, with react-next and lit-island as alternates selected by the s1
-stack detection. Known fleet UI gotchas (Hologram missing-doctype quirks mode,
+stack detection. Known UI gotchas (Hologram missing-doctype quirks mode,
 styleguide `--radius-*` token hijack, unlayered reset defeating Tailwind) are baked
 into `references/steps/s5-implement.md`.
 

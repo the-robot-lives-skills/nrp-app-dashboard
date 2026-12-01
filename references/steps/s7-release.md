@@ -1,19 +1,19 @@
 # s7 — Release: feature PR toward develop (user-confirmed)
 
-Land the work per house flow. This step is `confirmation: user` (the runner waits for
+Land the work per the repo's release flow. This step is `confirmation: user` (the runner waits for
 explicit approval before executing) and is the plan's only non-idempotent step —
 resume re-verifies rather than re-executing, because re-running it could open a
 duplicate PR.
 
-## House flow (fleet policy — non-negotiable)
+## Release flow
 
 1. All work sits on a **feature branch forked from `develop`** in the app repo.
 2. Open the PR **targeting `develop`** — never `main`. `main` is release-only; the
    develop→main merge happens through the separate release flow, never in this run.
 3. No helm chart tag bumps by hand — CI owns release tags after the release merge.
 4. PR description: what the dashboard shows, the spec path, sign-off reference, test
-   evidence pointer. End with the house attribution line
-   (`Co-Authored-By: Loom <loom@therobotlives.com>`).
+   evidence pointer. End with the configured co-author attribution line, if the app requires one
+
 
 If the app's convention is PR-per-contribution into an epic branch (worktree epic
 workflow), follow the app's existing pattern instead and record the deviation in

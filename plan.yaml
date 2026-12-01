@@ -1,4 +1,4 @@
-schema: noizu.run-plan/v1
+schema: nrp.run-plan/v1
 name: nrp-app-dashboard
 title: Application Dashboard — Design & Implementation
 description: >-
@@ -305,7 +305,7 @@ steps:
 checklists:
   preflight:
     - "the working directory IS the target repo root ({inputs.repo_path}) — artifact and verify paths are relative to it"
-    - "target repo path exists, is a git repository, and sits on the branch the work should land on (feature branch off develop per fleet policy — never main directly)"
+    - "target repo path exists, is a git repository, and sits on the branch the work should land on (feature branch off the base branch — never the default branch directly)"
     - "the metrics source is reachable — inline list acknowledged, or doc path readable"
     - "the app's local dev server toolchain is available (mix for Elixir/Hologram, node for react-next / lit-island)"
   final:

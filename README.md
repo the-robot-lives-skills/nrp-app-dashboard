@@ -1,6 +1,6 @@
 # nrp-app-dashboard
 
-Executable run plan (noizu.run-plan/v1) that designs AND implements an application dashboard for an existing app repo: metrics inventory with confirmed data sources, spec + wireframes, a user-approved design sign-off gate, stack-aware implementation (Hologram primary; React/Next or Lit island alternate), loading/empty/error states, build/test/a11y verification, and a feature PR toward develop with live verification.
+Executable run plan (nrp.run-plan/v1) that designs AND implements an application dashboard for an existing app repo: metrics inventory with confirmed data sources, spec + wireframes, a user-approved design sign-off gate, stack-aware implementation (Hologram primary; React/Next or Lit island alternate), loading/empty/error states, build/test/a11y verification, and a feature PR toward develop with live verification.
 
 ## Install
 

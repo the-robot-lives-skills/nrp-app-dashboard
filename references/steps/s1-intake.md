@@ -25,7 +25,7 @@ If the user supplied `stack` ≠ `auto`, record it and move on. Otherwise detect
 | `mix.exs` present AND `hologram` in deps | `hologram` |
 | `package.json` with `next` in deps (and no mix app driving the frontend) | `react-next` |
 | `package.json` with `lit` and an island/embed deployment shape (no full SPA shell) | `lit-island` |
-| `mix.exs` + Phoenix without hologram | treat as `hologram` (Phoenix + Hologram is the house starter shape) — note the call in intake |
+| `mix.exs` + Phoenix without hologram | treat as `hologram` (Phoenix + Hologram is a common starter shape) — note the call in intake |
 
 Record the verdict as a line in `{runs_dir}/intake.md`:
 
